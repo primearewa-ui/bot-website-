@@ -79,6 +79,9 @@
     .font-input-row input{flex:1;min-width:0;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px;background:rgba(4,6,17,.45);color:var(--text);outline:none}
     .font-input-row input:focus{border-color:rgba(139,92,246,.8)}
     .font-note{color:var(--muted);font-size:.86rem;margin-top:10px}
+    .live-bubble{position:fixed;z-index:12;right:18px;bottom:18px;display:flex;align-items:center;gap:11px;padding:12px 16px;border:1px solid rgba(255,255,255,.18);border-radius:18px;background:linear-gradient(135deg,rgba(24,28,52,.94),rgba(19,27,47,.88));box-shadow:0 14px 40px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.12);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:var(--text);font-size:.82rem}
+    .live-dot{width:9px;height:9px;flex:none;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(87,230,165,.12)}
+    .live-bubble strong{display:block;font-size:.84rem}.live-bubble small{display:block;color:var(--muted);font-size:.72rem;margin-top:2px}
     .tool-card h3{margin:0 0 8px}.tool-card p{color:var(--muted);margin:0 0 16px;line-height:1.55}
     .tool-card textarea,.tool-card input{width:100%;border:1px solid rgba(255,255,255,.13);border-radius:12px;background:rgba(4,6,17,.45);color:var(--text);padding:12px;outline:none}
     .tool-card label{display:grid;gap:7px;color:var(--muted);font-size:.86rem}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -96,7 +99,7 @@
     @media(max-width:620px){.tools-grid,.font-grid{grid-template-columns:1fr}.calc-fields{grid-template-columns:1fr 1fr}.font-input-row{align-items:stretch;flex-direction:column}.font-input-row .btn{width:100%}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
     @media(max-width:900px){.hero{grid-template-columns:1fr;text-align:center}.hero-copy{margin:auto}.hero-buttons{justify-content:center}.phone-stage{min-height:450px}.bot-grid,.feature-grid{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:620px){.wrap{width:min(100% - 28px,1180px)}nav{height:68px}.nav-link.hide-mobile{display:none}.hero{min-height:auto;padding:50px 0 35px}.hero h1{font-size:2.8rem}.phone-stage{min-height:430px}.phone{height:410px;width:205px}.orb{width:310px;height:310px}.float-card{display:none}.bot-grid,.feature-grid{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin:12px 0 20px}.footer-row{gap:18px;align-items:flex-start;flex-direction:column}.cta{padding:38px 20px}.hero-buttons{flex-direction:column}.hero-buttons .btn{width:100%}}
+    @media(max-width:620px){.wrap{width:min(100% - 28px,1180px)}nav{height:68px}.nav-link.hide-mobile{display:none}.hero{min-height:auto;padding:50px 0 35px}.hero h1{font-size:2.8rem}.phone-stage{min-height:430px}.phone{height:410px;width:205px}.orb{width:310px;height:310px}.float-card{display:none}.bot-grid,.feature-grid{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin:12px 0 20px}.footer-row{gap:18px;align-items:flex-start;flex-direction:column}.cta{padding:38px 20px}.hero-buttons{flex-direction:column}.hero-buttons .btn{width:100%}.live-bubble{right:12px;bottom:12px;padding:10px 13px}}
   </style>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Organization","name":"Ahmad's Bot Studio","url":"https://bot-website-nu.vercel.app/","description":"Premium Telegram bots for stickers, groups, CVs, AI, receipts and more.","sameAs":["https://t.me/ahmadxnaseeru"],"contactPoint":{"@type":"ContactPoint","contactType":"customer support","url":"https://t.me/ahmadxnaseeru"}}
@@ -140,6 +143,7 @@
     </main>
     <footer><div class="footer-row"><span>© <span id="year"></span> Ahmad's Bot Studio</span><div class="footer-links"><a href="#bots">Bots</a><a href="/admin.html">Admin</a><a href="https://t.me/ahmadxnaseeru" target="_blank" rel="noopener">Support</a></div></div></footer>
   </div>
+  <aside class="live-bubble" id="liveBubble" aria-live="polite" aria-label="Live site activity"><span class="live-dot"></span><span><strong id="onlineNow">Connecting…</strong><small id="liveCaption">Welcome to the studio</small></span></aside>
   <script>
     const fontStyles=[
       {name:'Bold',upper:0x1d400,lower:0x1d41a},
@@ -180,6 +184,11 @@
     function calculatePercent(){if(percentValue.value===''||amountValue.value===''){calcResult.textContent='Enter a percentage and an amount.';return}const percent=Number(percentValue.value),amount=Number(amountValue.value);if(!Number.isFinite(percent)||!Number.isFinite(amount)){calcResult.textContent='Enter valid numbers.';return}calcResult.textContent=`${percent}% of ${amount.toLocaleString()} = ${(amount*percent/100).toLocaleString(undefined,{maximumFractionDigits:2})}`}
     percentValue.addEventListener('input',calculatePercent);amountValue.addEventListener('input',calculatePercent);
     document.getElementById('year').textContent=new Date().getFullYear();
+    const onlineNow=document.getElementById('onlineNow'),liveCaption=document.getElementById('liveCaption');
+    function newVisitorId(){if(crypto.randomUUID)return crypto.randomUUID();const bytes=new Uint8Array(16);crypto.getRandomValues(bytes);bytes[6]=(bytes[6]&15)|64;bytes[8]=(bytes[8]&63)|128;const hex=[...bytes].map(byte=>byte.toString(16).padStart(2,'0')).join('');return `${hex.slice(0,8)}-${hex.slice(8,12)}-${hex.slice(12,16)}-${hex.slice(16,20)}-${hex.slice(20)}`}
+    let fallbackVisitorId;function getVisitorId(){const key='botStudioVisitorId';try{let id=localStorage.getItem(key);if(!id){id=newVisitorId();localStorage.setItem(key,id)}return id}catch{return fallbackVisitorId||(fallbackVisitorId=newVisitorId())}}
+    async function refreshLiveVisitors(){try{const response=await fetch('/api/visitor-stats',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({visitorId:getVisitorId()})});const data=await response.json();if(!response.ok)throw new Error(data.error||'Visitor count unavailable');const count=Number(data.onlineNow);onlineNow.textContent=`${count} ${count===1?'visitor':'visitors'} online`;liveCaption.textContent='Welcome to the studio'}catch{onlineNow.textContent='Welcome to the studio';liveCaption.textContent='Live activity is temporarily unavailable'}}
+    refreshLiveVisitors();setInterval(refreshLiveVisitors,60000);
     document.querySelectorAll('.preview').forEach(button=>button.addEventListener('click',()=>{const chat=document.querySelector('.chat'),input=chat.querySelector('.chat-input');chat.querySelectorAll('.chat-bubble').forEach(node=>node.remove());const user=document.createElement('div');user.className='chat-bubble user';user.textContent=button.dataset.me;const bot=document.createElement('div');bot.className='chat-bubble bot';bot.textContent=button.dataset.bot;chat.insertBefore(user,input);chat.insertBefore(bot,input);document.querySelector('.phone-stage').scrollIntoView({behavior:'smooth',block:'center'})}));
     const cards=[...document.querySelectorAll('.bot-card')];document.getElementById('search').addEventListener('input',event=>{const query=event.target.value.trim().toLowerCase();let count=0;cards.forEach(card=>{const match=!query||card.dataset.search.includes(query)||card.textContent.toLowerCase().includes(query);card.hidden=!match;if(match)count++});document.getElementById('noResults').hidden=count>0});
     fetch('/api/config').then(response=>response.json()).then(async config=>{

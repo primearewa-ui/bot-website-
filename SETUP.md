@@ -11,6 +11,10 @@ insert into public.profiles (id, is_admin)
 values ('AUTH_USER_UUID', true);
 ```
 
+For an already configured project, run `visitor-analytics.sql` (not the full schema again) in the Supabase SQL editor to enable visitor totals and the live online bubble.
+
+The analytics table stores a random browser ID and timestamps, not names, emails, or IP addresses. Counts are approximate unique browsers, not verified people. Hosting providers may separately keep request logs under their own policies. The public site records activity through `/api/visitor-stats`; admin-only totals are read through the protected database function.
+
 ## Vercel environment variables
 
 Set these in the Vercel project:
