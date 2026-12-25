@@ -115,7 +115,7 @@
       </div>
     </header>
     <main>
-      <section id="fonts"><div class="section-head"><div><span class="eyebrow">Style it your way</span><h2 style="margin-top:14px">Font Studio</h2><p>Type a word or phrase and preview copy-ready styles for your bio, messages and social posts.</p></div></div>
+      <section id="fonts"><div class="section-head"><div><span class="eyebrow">Style it your way</span><h2 style="margin-top:14px">Font Studio</h2><p>Explore 22 styles, including elegant Unicode lettering and emoji frames. Preview and copy for your bio, messages and posts.</p></div></div>
         <div class="font-input-row"><label class="sr-only" for="fontInput">Text to style</label><input id="fontInput" type="text" maxlength="100" placeholder="Try your name or a short phrase..." autocomplete="off"><button class="btn btn-primary" id="clearFont" type="button">Clear text</button></div>
         <p class="font-note">Unicode text styles work in many apps. Some characters or devices may display differently.</p>
         <div class="font-grid" id="fontGrid" aria-live="polite"></div>
@@ -146,13 +146,26 @@
       {name:'Italic',upper:0x1d434,lower:0x1d44e,lowerOverrides:{h:'ℎ'}},
       {name:'Bold italic',upper:0x1d468,lower:0x1d482},
       {name:'Script',upper:0x1d49c,lower:0x1d4b6,upperOverrides:{B:'ℬ',E:'ℰ',F:'ℱ',H:'ℋ',I:'ℐ',L:'ℒ',M:'ℳ',R:'ℛ'},lowerOverrides:{e:'ℯ',g:'ℊ',o:'ℴ'}},
+      {name:'Bold script',upper:0x1d4d0,lower:0x1d4ea},
       {name:'Fraktur',upper:0x1d504,lower:0x1d51e,upperOverrides:{C:'ℭ',H:'ℌ',I:'ℑ',R:'ℜ',Z:'ℨ'}},
-      {name:'Double-struck',upper:0x1d538,lower:0x1d552,upperOverrides:{C:'ℂ',H:'ℍ',N:'ℕ',P:'ℙ',Q:'ℚ',R:'ℝ',Z:'ℤ'}},
-      {name:'Monospace',upper:0x1d670,lower:0x1d68a,digit:0x1d7f6},
+      {name:'Bold fraktur',upper:0x1d56c,lower:0x1d586},
+      {name:'Double-struck',upper:0x1d538,lower:0x1d552,upperOverrides:{A:'𝔸',C:'ℂ',H:'ℍ',N:'ℕ',P:'ℙ',Q:'ℚ',R:'ℝ',Z:'ℤ'}},
+      {name:'Sans serif',upper:0x1d5a0,lower:0x1d5ba},
       {name:'Sans bold',upper:0x1d5d4,lower:0x1d5ee,digit:0x1d7ec},
-      {name:'Circled',upper:0x24b6,lower:0x24d0,digit:0x2460,circled:true}
+      {name:'Sans italic',upper:0x1d608,lower:0x1d622},
+      {name:'Sans bold italic',upper:0x1d63c,lower:0x1d656},
+      {name:'Monospace',upper:0x1d670,lower:0x1d68a,digit:0x1d7f6},
+      {name:'Small caps',smallCaps:{a:'ᴀ',b:'ʙ',c:'ᴄ',d:'ᴅ',e:'ᴇ',f:'ꜰ',g:'ɢ',h:'ʜ',i:'ɪ',j:'ᴊ',k:'ᴋ',l:'ʟ',m:'ᴍ',n:'ɴ',o:'ᴏ',p:'ᴘ',q:'ǫ',r:'ʀ',s:'ꜱ',t:'ᴛ',u:'ᴜ',v:'ᴠ',w:'ᴡ',x:'ˣ',y:'ʏ',z:'ᴢ'}},
+      {name:'Fullwidth',fullwidth:true},
+      {name:'Circled',upper:0x24b6,lower:0x24d0,digit:0x2460,circled:true},
+      {name:'Strikethrough',mark:'\u0336'},
+      {name:'Underlined',mark:'\u0332'},
+      {name:'✨ Sparkle frame',prefix:'✨ ',suffix:' ✨'},
+      {name:'💜 Heart frame',prefix:'💜 ',suffix:' 💜'},
+      {name:'🌸 Blossom frame',prefix:'🌸 ',suffix:' 🌸'},
+      {name:'🔥 Fire frame',prefix:'🔥 ',suffix:' 🔥'}
     ];
-    function styleText(text,style){return Array.from(text,char=>{const code=char.codePointAt(0);if(char>='A'&&char<='Z')return style.upperOverrides?.[char]||String.fromCodePoint(style.upper+code-65);if(char>='a'&&char<='z')return style.lowerOverrides?.[char]||String.fromCodePoint(style.lower+code-97);if(char>='0'&&char<='9'){if(!style.digit)return char;if(style.circled)return char==='0'?'⓪':String.fromCodePoint(style.digit+Number(char)-1);return String.fromCodePoint(style.digit+Number(char))}return char}).join('')}
+    function styleText(text,style){const converted=Array.from(text,char=>{const code=char.codePointAt(0);if(char>='A'&&char<='Z'){if(style.fullwidth)return String.fromCodePoint(code+0xfee0);const lower=char.toLowerCase();if(style.smallCaps)return style.smallCaps[lower]||char;if(style.upper)return style.upperOverrides?.[char]||String.fromCodePoint(style.upper+code-65)}if(char>='a'&&char<='z'){if(style.fullwidth)return String.fromCodePoint(code+0xfee0);if(style.smallCaps)return style.smallCaps[char]||char;if(style.lower)return style.lowerOverrides?.[char]||String.fromCodePoint(style.lower+code-97)}if(char>='0'&&char<='9'){if(style.fullwidth)return String.fromCodePoint(code+0xfee0);if(!style.digit)return char;if(style.circled)return char==='0'?'⓪':String.fromCodePoint(style.digit+Number(char)-1);return String.fromCodePoint(style.digit+Number(char))}if(style.fullwidth&&char===' ')return '　';return char}).join('');const marked=style.mark?Array.from(converted,char=>/[A-Za-z0-9]/.test(char)?char+style.mark:char).join(''):converted;return `${style.prefix||''}${marked}${style.suffix||''}`}
     const fontInput=document.getElementById('fontInput'),fontGrid=document.getElementById('fontGrid');
     function renderFonts(){const value=fontInput.value||'Your text';fontGrid.replaceChildren();fontStyles.forEach((style,index)=>{const card=document.createElement('article');card.className='font-card';const head=document.createElement('div');head.className='font-card-head';const label=document.createElement('span');label.textContent=style.name;const count=document.createElement('span');count.textContent=`${index+1} / ${fontStyles.length}`;head.append(label,count);const preview=document.createElement('span');preview.className='font-preview';preview.textContent=styleText(value,style);const copy=document.createElement('button');copy.type='button';copy.className='btn';copy.textContent='Copy style';copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(preview.textContent);copy.textContent='Copied!';setTimeout(()=>{copy.textContent='Copy style'},1400)}catch{copy.textContent='Copy unavailable';setTimeout(()=>{copy.textContent='Copy style'},1800)}});card.append(head,preview,copy);fontGrid.append(card)})}
     fontInput.addEventListener('input',renderFonts);document.getElementById('clearFont').addEventListener('click',()=>{fontInput.value='';renderFonts();fontInput.focus()});renderFonts();
