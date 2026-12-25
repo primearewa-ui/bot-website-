@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahmad's Bot Studio | Free Telegram bots for stickers, groups, CVs and AI</title>
+<meta name="description" content="Telegram bots that make stickers, protect groups, build CVs and answer questions. Open them in one tap.">
+<meta property="og:title" content="Ahmad's Bot Studio">
+<meta property="og:description" content="Useful Telegram bots, one tap away.">
+<!-- Paste your Google Search Console tag on the next line -->
+
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d1033;--text:#f4f5ff;--soft:#bfc3ee;--glass:rgba(255,255,255,.08);--edge:rgba(255,255,255,.2);--mint:#5ef2c4}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--text);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-30%;z-index:-1;filter:blur(60px);
+background:radial-gradient(circle at 25% 30%,#6c3bff 0,transparent 30%),radial-gradient(circle at 75% 25%,#ff4fa0 0,transparent 25%),radial-gradient(circle at 60% 75%,#00b7a8 0,transparent 30%);
+animation:drift 18s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(6%,-4%) rotate(12deg)}}
+.wrap{max-width:1040px;margin:auto;padding:24px 20px}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.1}
+h1{font-size:clamp(2.4rem,8vw,4.4rem)}h2{font-size:2rem;margin:56px 0 20px}
+.glass{background:var(--glass);border:1px solid var(--edge);border-radius:24px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;gap:12px}
+a{color:inherit}
+.btn{display:inline-block;padding:11px 22px;border-radius:40px;background:var(--mint);color:#07231c;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-family:inherit;font-size:1rem}
+.btn.plain{background:transparent;color:var(--text);border:1px solid var(--edge)}
+.btn[aria-disabled]{opacity:.55;cursor:default}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center;margin-top:48px}
+.hero p{color:var(--soft);margin:18px 0 26px;max-width:34ch}
+.phone{padding:18px;min-height:330px;display:flex;flex-direction:column;gap:10px;justify-content:flex-end;border-radius:36px}
+.msg{padding:10px 16px;border-radius:18px;max-width:85%;background:rgba(255,255,255,.14);animation:pop .35s both}
+.msg.me{align-self:flex-end;background:#6c3bff;color:#fff}
+.msg:nth-of-type(2){animation-delay:.3s}
+@keyframes pop{from{opacity:0;transform:scale(.85)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+article{padding:24px;display:flex;flex-direction:column;gap:12px}
+article p{color:var(--soft);flex:1}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input{width:100%;padding:14px 20px;border-radius:40px;border:1px solid var(--edge);background:var(--glass);color:var(--text);font:inherit;margin-bottom:20px}
+details{padding:16px 22px;margin-bottom:12px}summary{cursor:pointer;font-weight:600}
+footer{margin:56px 0 12px;color:var(--soft);text-align:center}
+:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+@media(max-width:700px){.hero{grid-template-columns:1fr}}
+@media(prefers-color-scheme:light){:root{--bg:#eef0ff;--text:#171a45;--soft:#43477a;--glass:rgba(255,255,255,.6);--edge:rgba(60,50,160,.2)}body::before{opacity:.45}.msg{background:#fff}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="glass"><strong>✨ Ahmad's Bot Studio</strong><a class="btn plain" href="https://t.me/ReceiptGenOfficial">Updates</a></nav>
+
+<header class="hero">
+  <div>
+    <h1>Telegram bots that do the work for you</h1>
+    <p>Make stickers, protect your group, build a CV or ask AI. No app to install.</p>
+    <a class="btn" href="#bots">Choose a bot</a>
+  </div>
+  <div class="glass phone" id="phone" aria-live="polite">
+    <div class="msg me">📸 my photo</div>
+    <div class="msg">✅ Your sticker is ready!</div>
+  </div>
+</header>
+
+<main>
+<h2 id="bots">Our bots</h2>
+<input id="search" type="search" placeholder="Search: sticker, group, CV, AI" aria-label="Search bots">
+<div class="grid">
+<!-- Replace each YOUR_..._BOT with the bot's username. Copy a whole <article> to add a bot. -->
+<article class="glass" data-me="📸 my photo" data-bot="✅ Your sticker is ready!">
+  <h3>🖼 Stickora</h3><p>Turn photos and words into your own sticker pack.</p>
+  <div class="row"><a class="btn open" href="https://t.me/YOUR_STICKORA_BOT">Open</a><button class="btn plain try">Preview</button></div>
+</article>
+<article class="glass" data-me="/shield" data-bot="🛡️ Shield score: here is what to fix.">
+  <h3>🛡️ GroupGuard</h3><p>Welcome members, filter links and stop spam in your group.</p>
+  <div class="row"><a class="btn open" href="https://t.me/GroupGuardManagerBot">Open</a><button class="btn plain try">Preview</button></div>
+</article>
+<article class="glass" data-me="📝 Create CV" data-bot="📄 Your CV is ready as a PDF.">
+  <h3>📄 CV Studio</h3><p>Answer a few questions and get a clean CV.</p>
+  <div class="row"><a class="btn open" href="https://t.me/YOUR_CV_BOT">Open</a><button class="btn plain try">Preview</button></div>
+</article>
+<article class="glass" data-me="Explain photosynthesis" data-bot="🌱 Plants use light to make their food.">
+  <h3>🤖 Nova AI</h3><p>Chat with AI by text, voice or photo.</p>
+  <div class="row"><a class="btn open" href="https://t.me/YOUR_NOVA_BOT">Open</a><button class="btn plain try">Preview</button></div>
+</article>
+<article class="glass" data-me="Shoes 2 15000" data-bot="🧾 Receipt ready. Total: 30,000">
+  <h3>🧾 Receipt Maker</h3><p>Sellers can issue neat receipts for their own sales.</p>
+  <div class="row"><a class="btn open" href="https://t.me/YOUR_RECEIPT_BOT">Open</a><button class="btn plain try">Preview</button></div>
+</article>
+</div>
+<p id="none" hidden>No bot matches that. Try another word.</p>
+
+<h2>Questions</h2>
+<details class="glass"><summary>Do I need to install anything?</summary>Only Telegram. Tap Open, then Start.</details>
+<details class="glass"><summary>Are the bots free?</summary>You can start free. Some have paid Premium extras.</details>
+<details class="glass"><summary>Where do I get help?</summary>Join our <a href="https://t.me/ReceiptGenOfficial">updates page</a>.</details>
+</main>
+
+<footer>Ahmad's Bot Studio. Not affiliated with Telegram. <button class="btn plain" id="share">Share this site</button></footer>
+</div>
+<script>
+const cards=[...document.querySelectorAll('article')];
+document.querySelectorAll('.open').forEach(a=>{if(a.href.includes('YOUR_')){a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.textContent='Coming soon'}});
+document.querySelectorAll('.try').forEach(b=>b.onclick=()=>{
+  const c=b.closest('article'),p=document.getElementById('phone');
+  p.innerHTML='';
+  [[c.dataset.me,'msg me'],[c.dataset.bot,'msg']].forEach(([t,k])=>{const d=document.createElement('div');d.className=k;d.textContent=t;p.append(d)});
+  p.scrollIntoView({behavior:'smooth',block:'center'});
+});
+document.getElementById('search').oninput=e=>{
+  const q=e.target.value.toLowerCase();let n=0;
+  cards.forEach(c=>{c.hidden=!c.textContent.toLowerCase().includes(q);if(!c.hidden)n++});
+  document.getElementById('none').hidden=n>0;
+};
+document.getElementById('share').onclick=async e=>{
+  try{if(navigator.share)await navigator.share({url:location.href});else{await navigator.clipboard.writeText(location.href);e.target.textContent='Link copied'}}catch(_){}
+};
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
