@@ -70,6 +70,15 @@
     .cta{background:radial-gradient(ellipse at 50% -20%,rgba(139,92,246,.2),transparent 60%),linear-gradient(125deg,rgba(255,255,255,.075),rgba(97,219,232,.035));border-color:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 16px 40px rgba(0,0,0,.14)}
     .tools-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
     .tool-card{border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:22px;background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.025));box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+    .font-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+    .font-card{min-width:0;border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:17px;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.025));box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+    .font-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:.78rem;font-weight:700}
+    .font-preview{display:block;min-height:48px;margin:14px 0;overflow-wrap:anywhere;white-space:pre-wrap;font-size:1.12rem;color:var(--text)}
+    .font-card .btn{padding:8px 12px;font-size:.82rem}
+    .font-input-row{display:flex;gap:10px;align-items:center}
+    .font-input-row input{flex:1;min-width:0;border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px 16px;background:rgba(4,6,17,.45);color:var(--text);outline:none}
+    .font-input-row input:focus{border-color:rgba(139,92,246,.8)}
+    .font-note{color:var(--muted);font-size:.86rem;margin-top:10px}
     .tool-card h3{margin:0 0 8px}.tool-card p{color:var(--muted);margin:0 0 16px;line-height:1.55}
     .tool-card textarea,.tool-card input{width:100%;border:1px solid rgba(255,255,255,.13);border-radius:12px;background:rgba(4,6,17,.45);color:var(--text);padding:12px;outline:none}
     .tool-card label{display:grid;gap:7px;color:var(--muted);font-size:.86rem}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
@@ -82,7 +91,8 @@
     .feature:hover{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.09)}
     :focus-visible{outline:3px solid var(--cyan);outline-offset:4px}
     @keyframes phone-float{0%,100%{transform:translateY(0) rotate(4deg)}50%{transform:translateY(-8px) rotate(2deg)}}
-    @media(max-width:620px){.tools-grid{grid-template-columns:1fr}.calc-fields{grid-template-columns:1fr 1fr}}
+    @media(max-width:900px){.font-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:620px){.tools-grid,.font-grid{grid-template-columns:1fr}.calc-fields{grid-template-columns:1fr 1fr}.font-input-row{align-items:stretch;flex-direction:column}.font-input-row .btn{width:100%}}
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important;transition:none!important}}
     @media(max-width:900px){.hero{grid-template-columns:1fr;text-align:center}.hero-copy{margin:auto}.hero-buttons{justify-content:center}.phone-stage{min-height:450px}.bot-grid,.feature-grid{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:620px){.wrap{width:min(100% - 28px,1180px)}nav{height:68px}.nav-link.hide-mobile{display:none}.hero{min-height:auto;padding:50px 0 35px}.hero h1{font-size:3.15rem}.phone-stage{min-height:430px}.phone{height:410px;width:205px}.orb{width:310px;height:310px}.float-card{display:none}.bot-grid,.feature-grid{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin:12px 0 20px}.footer-row{gap:18px;align-items:flex-start;flex-direction:column}.cta{padding:38px 20px}.hero-buttons{flex-direction:column}.hero-buttons .btn{width:100%}}
@@ -93,7 +103,7 @@
 </head>
 <body>
   <div class="wrap">
-    <nav class="glass-nav" aria-label="Main navigation"><a class="brand" href="/" aria-label="Ahmad's Bot Studio home"><span class="brand-mark">✦</span><span>Bot Studio</span></a><div class="nav-actions"><a class="nav-link hide-mobile" href="#bots">Explore bots</a><a class="nav-link hide-mobile" href="#tools">Free tools</a><a class="nav-link hide-mobile" href="/admin.html">Admin</a><a class="btn btn-primary btn-small" href="https://t.me/ahmadxnaseeru" target="_blank" rel="noopener">Get support</a></div></nav>
+    <nav class="glass-nav" aria-label="Main navigation"><a class="brand" href="/" aria-label="Ahmad's Bot Studio home"><span class="brand-mark">✦</span><span>Bot Studio</span></a><div class="nav-actions"><a class="nav-link hide-mobile" href="#bots">Explore bots</a><a class="nav-link hide-mobile" href="#fonts">Font studio</a><a class="nav-link hide-mobile" href="#tools">Free tools</a><a class="nav-link hide-mobile" href="/admin.html">Admin</a><a class="btn btn-primary btn-small" href="https://t.me/ahmadxnaseeru" target="_blank" rel="noopener">Get support</a></div></nav>
     <header class="hero">
       <div><span class="eyebrow"><span class="pulse"></span> Bots, ready to work</span><h1><span class="gradient-text">Powerful bots.</span><br>One simple tap.</h1><p class="hero-copy">Create stickers, protect your community, build CVs and unlock AI tools—without installing another app. Everything lives inside Telegram.</p><div class="hero-buttons"><a class="btn btn-primary" href="#bots">Browse all bots <span>→</span></a><a class="btn" href="https://t.me/ahmadxnaseeru" target="_blank" rel="noopener">Talk to Dev</a></div></div>
       <div class="phone-stage" aria-label="Telegram bot preview"><div class="orb"></div>
@@ -113,6 +123,11 @@
           <article class="bot-card" data-search="receipt maker sales invoice seller total" style="--glow:#ffc66d"><span class="tag">Business</span><div class="bot-icon">🧾</div><h3>Receipt Maker</h3><p>Create neat receipts and calculate sales totals for your business.</p><div class="card-actions"><a class="btn btn-primary" href="https://t.me/botrecieptgenbot" target="_blank" rel="noopener">Open bot</a><button class="btn preview" data-me="Shoes 2 15000" data-bot="Receipt ready. Total: 30,000">Preview</button></div></article>
         </div><p id="noResults" hidden style="text-align:center;color:var(--muted);padding:30px">No bots match that search.</p>
       </section>
+      <section id="fonts"><div class="section-head"><div><span class="eyebrow">Style it your way</span><h2 style="margin-top:14px">Font Studio</h2><p>Type a word or phrase and preview copy-ready styles for your bio, messages and social posts.</p></div></div>
+        <div class="font-input-row"><label class="sr-only" for="fontInput">Text to style</label><input id="fontInput" type="text" maxlength="100" placeholder="Try your name or a short phrase..." autocomplete="off"><button class="btn btn-primary" id="clearFont" type="button">Clear text</button></div>
+        <p class="font-note">Unicode text styles work in many apps. Some characters or devices may display differently.</p>
+        <div class="font-grid" id="fontGrid" aria-live="polite"></div>
+      </section>
       <section><div class="section-head"><div><span class="eyebrow">Built for everyone</span><h2 style="margin-top:14px">Why Bot Studio?</h2></div></div><div class="feature-grid"><article class="feature"><span class="feature-num">01</span><h3>Fast in Telegram</h3><p>Start a bot with one tap. No complicated setup or extra app to install.</p></article><article class="feature"><span class="feature-num">02</span><h3>Premium experience</h3><p>Clean conversations, clear results and useful tools for work or everyday life.</p></article><article class="feature"><span class="feature-num">03</span><h3>Real human support</h3><p>Need help or want a custom bot? Chat directly with Ahmad's support team.</p></article></div></section>
       <section id="tools"><div class="section-head"><div><span class="eyebrow">Free, right in your browser</span><h2 style="margin-top:14px">A little more useful</h2><p>Handy everyday tools—no account, downloads or data sent away.</p></div></div>
         <div class="tools-grid">
@@ -125,6 +140,21 @@
     <footer><div class="footer-row"><span>© <span id="year"></span> Ahmad's Bot Studio</span><div class="footer-links"><a href="#bots">Bots</a><a href="/admin.html">Admin</a><a href="https://t.me/ahmadxnaseeru" target="_blank" rel="noopener">Support</a></div></div></footer>
   </div>
   <script>
+    const fontStyles=[
+      {name:'Bold',upper:0x1d400,lower:0x1d41a},
+      {name:'Italic',upper:0x1d434,lower:0x1d44e,lowerOverrides:{h:'ℎ'}},
+      {name:'Bold italic',upper:0x1d468,lower:0x1d482},
+      {name:'Script',upper:0x1d49c,lower:0x1d4b6,upperOverrides:{B:'ℬ',E:'ℰ',F:'ℱ',H:'ℋ',I:'ℐ',L:'ℒ',M:'ℳ',R:'ℛ'},lowerOverrides:{e:'ℯ',g:'ℊ',o:'ℴ'}},
+      {name:'Fraktur',upper:0x1d504,lower:0x1d51e,upperOverrides:{C:'ℭ',H:'ℌ',I:'ℑ',R:'ℜ',Z:'ℨ'}},
+      {name:'Double-struck',upper:0x1d538,lower:0x1d552,upperOverrides:{C:'ℂ',H:'ℍ',N:'ℕ',P:'ℙ',Q:'ℚ',R:'ℝ',Z:'ℤ'}},
+      {name:'Monospace',upper:0x1d670,lower:0x1d68a,digit:0x1d7f6},
+      {name:'Sans bold',upper:0x1d5d4,lower:0x1d5ee,digit:0x1d7ec},
+      {name:'Circled',upper:0x24b6,lower:0x24d0,digit:0x2460,circled:true}
+    ];
+    function styleText(text,style){return Array.from(text,char=>{const code=char.codePointAt(0);if(char>='A'&&char<='Z')return style.upperOverrides?.[char]||String.fromCodePoint(style.upper+code-65);if(char>='a'&&char<='z')return style.lowerOverrides?.[char]||String.fromCodePoint(style.lower+code-97);if(char>='0'&&char<='9'){if(!style.digit)return char;if(style.circled)return char==='0'?'⓪':String.fromCodePoint(style.digit+Number(char)-1);return String.fromCodePoint(style.digit+Number(char))}return char}).join('')}
+    const fontInput=document.getElementById('fontInput'),fontGrid=document.getElementById('fontGrid');
+    function renderFonts(){const value=fontInput.value||'Your text';fontGrid.replaceChildren();fontStyles.forEach((style,index)=>{const card=document.createElement('article');card.className='font-card';const head=document.createElement('div');head.className='font-card-head';const label=document.createElement('span');label.textContent=style.name;const count=document.createElement('span');count.textContent=`${index+1} / ${fontStyles.length}`;head.append(label,count);const preview=document.createElement('span');preview.className='font-preview';preview.textContent=styleText(value,style);const copy=document.createElement('button');copy.type='button';copy.className='btn';copy.textContent='Copy style';copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(preview.textContent);copy.textContent='Copied!';setTimeout(()=>{copy.textContent='Copy style'},1400)}catch{copy.textContent='Copy unavailable';setTimeout(()=>{copy.textContent='Copy style'},1800)}});card.append(head,preview,copy);fontGrid.append(card)})}
+    fontInput.addEventListener('input',renderFonts);document.getElementById('clearFont').addEventListener('click',()=>{fontInput.value='';renderFonts();fontInput.focus()});renderFonts();
     const textTool=document.getElementById('textTool'),textCount=document.getElementById('textCount'),textStatus=document.getElementById('textStatus');
     function updateTextCount(){const text=textTool.value.trim(),words=text?text.split(/\s+/).length:0;textCount.textContent=`${words} ${words===1?'word':'words'} · ${textTool.value.length} characters`;textStatus.textContent=''}
     textTool.addEventListener('input',updateTextCount);
