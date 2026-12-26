@@ -67,3 +67,10 @@ The public homepage, bot directory, Font Studio and browser-based utilities are 
 The mini phone is a responsive interactive preview/workspace shell. Its Tools and Bots shortcuts navigate to public site sections. Notifications require a signed-in account. Plus is currently an admin-managed entitlement flag only; no checkout, billing, PIN login, saved favourites, notes, or full activity audit system is enabled yet. Password recovery uses Supabase's secure email recovery flow; admins cannot view or set a user's password/PIN.
 
 Admin API routes validate the signed-in user and verify `profiles.is_admin` server-side before listing accounts, changing Plus access, or publishing notifications. Never expose `SUPABASE_SERVICE_ROLE_KEY` to the browser.
+
+
+## Phase 4 visual update
+- Bot discovery is now the first major section after the hero and is highlighted in the main navigation.
+- The Open Studio Phone control now lives in the hero action area, not beside the live visitor indicator.
+- The mini-phone has a refined titanium-edge, dynamic-island-inspired flagship appearance.
+- No database schema or environment variable changes are required for this visual update.
