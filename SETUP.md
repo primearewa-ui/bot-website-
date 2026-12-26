@@ -51,3 +51,7 @@ The existing Google verification meta tag is preserved in `index.html`. Verify t
 ## Visitor analytics note
 
 The visitor API uses the server-side Supabase key only in the `apikey` header. For the newer `sb_secret_...` key format, it deliberately does not send that value as a Bearer JWT. Redeploy after changing Vercel environment variables. The existing `visitor-analytics.sql` must already have been run for the online visitor counter and admin visitor totals.
+
+
+## BOT STUDIO public access
+The public homepage, bot directory, Font Studio and browser-based utilities are available without signing in. Admin sign-in remains restricted to authorized administrators. BOT STUDIO Plus is presented as a coming-soon membership; no payments are collected until a payment provider and subscription checks are configured.
