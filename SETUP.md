@@ -21,7 +21,7 @@ Set these in the Vercel project:
 
 - `SUPABASE_URL`
 - `SUPABASE_ANON_KEY`
-- `SUPABASE_SERVICE_ROLE_KEY`
+- `SUPABASE_SERVICE_ROLE_KEY` (use the Supabase server-side Secret key if your project uses the new `sb_secret_...` format; keep it only in Vercel)
 - `TELEGRAM_BOT_TOKEN`
 - `TELEGRAM_WEBHOOK_SECRET`
 
@@ -47,3 +47,7 @@ Users who start or message the Telegram bot will be added as subscribers. The `/
 ## Google Search Console
 
 The existing Google verification meta tag is preserved in `index.html`. Verify the final live domain, submit `sitemap.xml`, and create a custom domain when available. Google indexing can take time and is not controlled by a verification tag.
+
+## Visitor analytics note
+
+The visitor API uses the server-side Supabase key only in the `apikey` header. For the newer `sb_secret_...` key format, it deliberately does not send that value as a Bearer JWT. Redeploy after changing Vercel environment variables. The existing `visitor-analytics.sql` must already have been run for the online visitor counter and admin visitor totals.
