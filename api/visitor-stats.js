@@ -16,7 +16,6 @@ async function countVisitors(supabaseUrl, serviceRoleKey, filter = "") {
       method: "HEAD",
       headers: {
         apikey: serviceRoleKey,
-        Authorization: `Bearer ${serviceRoleKey}`,
         Prefer: "count=exact",
         Range: "0-0"
       }
@@ -54,7 +53,6 @@ export default async function handler(request, response) {
           method: "POST",
           headers: {
             apikey: serviceRoleKey,
-            Authorization: `Bearer ${serviceRoleKey}`,
             "Content-Type": "application/json",
             Prefer: "resolution=merge-duplicates,return=minimal"
           },
