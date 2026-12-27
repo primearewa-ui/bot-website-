@@ -54,7 +54,22 @@ The visitor API uses the server-side Supabase key only in the `apikey` header. F
 
 
 ## BOT STUDIO public access
-The public homepage, bot directory, Font Studio and browser-based utilities are available without signing in. Admin sign-in remains restricted to authorized administrators. BOT STUDIO Plus is presented as a coming-soon membership; no payments are collected until a payment provider and subscription checks are configured.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:ee0f5470ac436bab72240bf87f27a4d556e864635940c1534b130a834b613a54 -->
+
+The public homepage, bot directory, Font Studio, and browser utilities work without signing in. Admin sign-in is restricted to authorized administrators. Public bot bookmarks are stored in the visitor's browser and do not require a member account.
+
+## Marketplace, directory, and Plus Toolkit
+
+1. Confirm the original Supabase schema and the Phase 3 account migration are installed. Run `phase5-marketplace.sql` in Supabase SQL Editor. It adds the sponsored listing flag and creates missing profiles for existing accounts without changing their roles. The sponsored flag defaults to false.
+2. Deploy the updated site to Vercel with the existing Supabase settings. The Plus Toolkit checks the signed-in member and their profile on every request using the public Supabase key and the member's access token. The member's own-profile read policy from Phase 3 must be present. Keep the service role key server-side.
+3. Open `/admin.html` → **Users & Plus**. Use the member's website email to identify their account. Confirm the sale through your chosen payment method before selecting **Grant Plus**. Enter a date and time for fixed-term access, or leave the expiry blank to keep access active until revoked. For existing members, you can update the expiry or revoke access. Dates shown in the form are in the admin's local timezone.
+4. For sponsored listings, open **Bots** in the admin panel. Add or edit the approved listing, check **Sponsored placement**, and set its status to **Active**. Sponsored active listings appear before organic results with a public label. Switch it to Draft to remove it from the live directory or turn off the sponsorship flag to keep it as an ordinary listing.
+
+The Plus, sponsorship, and custom bot buttons open a draft message in the established BOT STUDIO Telegram contact. Agree on price, term, and any refund or cancellation terms with the customer before collecting payment. The site does not accept payment information or activate access automatically. No new environment variables are required.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 ## Phase 3 — member accounts, mini phone, and admin controls
 
@@ -64,7 +79,13 @@ The public homepage, bot directory, Font Studio and browser-based utilities are 
 4. Use the public **Sign in** button to create a member account. If email confirmation is enabled, confirm the email before signing in.
 5. Sign in to the existing admin account at `/admin.html`. The **Users & Plus** area lists up to 200 users per load, lets admins grant/revoke the Plus flag, and sends password-reset emails. The **Studio messages** area publishes in-app announcements shown in the mini phone's Alerts tab.
 
-The mini phone is a responsive interactive preview/workspace shell. Its Tools and Bots shortcuts navigate to public site sections. Notifications require a signed-in account. Plus is currently an admin-managed entitlement flag only; no checkout, billing, PIN login, saved favourites, notes, or full activity audit system is enabled yet. Password recovery uses Supabase's secure email recovery flow; admins cannot view or set a user's password/PIN.
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:8507c8f39ac39266b6fe97d6d933768b6b8d0177d7e00c1f21c0ea13b1667c9c -->
+
+The mini phone is a responsive workspace. Its Tools and Bots shortcuts navigate to public site sections. Notifications require a signed-in account. Phase 3 introduced the admin-managed Plus flag; the marketplace update uses that flag and its optional expiry to guard access to the Plus Toolkit. Password recovery uses Supabase's secure email flow; admins cannot view or set a user's password.
+
+<!-- /coderabbit-ai-generated:v1 -->
 
 Admin API routes validate the signed-in user and verify `profiles.is_admin` server-side before listing accounts, changing Plus access, or publishing notifications. Never expose `SUPABASE_SERVICE_ROLE_KEY` to the browser.
 

@@ -1,0 +1,44 @@
+/* BOT STUDIO directory, access panels, and account-independent tools. */
+:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}
+.skip-link{position:fixed;top:10px;left:10px;z-index:1000;padding:12px 18px;border-radius:10px;background:#fff;color:#141527;transform:translateY(-150%)}
+.skip-link:focus{transform:none}
+.directory-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.directory-controls .category-filters{margin:0}
+.saved-filter span{display:inline-block;min-width:1.6em;margin-left:4px;padding:2px 5px;border-radius:999px;background:#271d47;color:#e3d8ff;text-align:center}
+.directory-status,.studio-note{font-size:.88rem;color:var(--muted)}
+.directory-status:empty,.tool-card [role="status"]:empty{display:none}
+.directory-empty{padding:32px;text-align:center;border:1px dashed var(--line);border-radius:20px;color:var(--muted)}
+.bot-card .card-actions{flex-wrap:wrap;align-items:stretch}
+.bot-card .save-bot{flex:0 0 auto;min-width:42px;padding:9px 12px}
+.bot-card .save-bot[aria-pressed="true"]{color:#ffda83;border-color:#a87a36;background:#392b29}
+.bot-card .sponsor-tag{position:static;align-self:flex-start;margin:0 0 10px;color:#ffda83;background:#362b26;border-color:#805f30}
+.feature a{color:#b6edfc;font-weight:700}
+.feature a:hover{text-decoration:underline}
+.studio-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.plus-points{padding:0;list-style:none;margin:0}
+.plus-points li{display:grid;gap:5px;padding:13px 15px;border:1px solid var(--line);border-radius:13px;background:rgba(255,255,255,.04)}
+.plus-points li span{padding:0;border:0;background:none;color:var(--muted);font-size:.88rem}
+.partner-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.partner-grid .tool-card{display:flex;flex-direction:column;align-items:flex-start}
+.partner-grid .tool-card p{flex:1}
+.studio-faq{padding-top:24px}
+.studio-faq details,.toolkit-pack details{padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.035);margin:10px 0}
+.studio-faq summary,.toolkit-pack summary{cursor:pointer;font-weight:700}
+.studio-faq details p{margin-bottom:0;color:var(--muted)}
+#telegramLinkForm input{display:block;width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--line);background:#14172a;color:var(--text);margin:7px 0 12px}
+.share-result{display:block;overflow-wrap:anywhere;color:#b6edfc}
+.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.studio-dialog{width:min(550px,calc(100% - 32px));max-height:calc(100% - 40px);padding:clamp(18px,5vw,34px);border:1px solid #48406b;border-radius:24px;background:#15172b;color:var(--text);box-shadow:0 30px 85px #0009}
+.studio-dialog::backdrop{background:rgba(7,8,21,.78)}
+.studio-dialog p{color:var(--muted);line-height:1.55}
+.studio-dialog-close{float:right;margin:0 0 8px 8px}
+.preview-example{padding:14px;margin:16px 0;border-radius:14px;background:#252044}
+.preview-example p{margin:8px 0 0}
+.toolkit-dialog{width:min(680px,calc(100% - 32px))}
+.toolkit-pack{margin-top:22px}
+.toolkit-pack pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;color:#ece8ff;font:inherit}
+.footer-links{flex-wrap:wrap}
+main,main section[id]{scroll-margin-top:155px}
+@media(max-width:620px){.phone-stage{overflow:clip}}
+@media(max-width:580px){.partner-grid{grid-template-columns:1fr}.directory-controls{align-items:flex-start}.studio-dialog .eyebrow{font-size:.7rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
